@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>معاني كلمات القرآن</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#06080e;--s1:#0b0d16;--s2:#10121e;--s3:#141728;
+  --br:#1e2136;--br2:#272b48;
+  --gold:#c5973a;--gold2:#e8c060;--goldf:rgba(197,151,58,.10);--goldbr:rgba(197,151,58,.24);
+  --green:#22895e;--green2:#34c47a;--greenf:rgba(34,137,94,.10);--greenbr:rgba(34,137,94,.24);
+  --rose:#b54a6a;--rose2:#e06888;--rosef:rgba(181,74,106,.10);--rosebr:rgba(181,74,106,.24);
+  --text:#d8ddf0;--muted:#545878;--white:#eef0ff;
+  --nav:68px;
+}
+html,body{background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* ── SCREENS ── */
+.sc{display:none;min-height:100vh;padding-bottom:calc(var(--nav)+50px)}
+.sc.on{display:block}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-thumb{background:var(--br2);border-radius:2px}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;bottom:0;left:0;right:0;height:var(--nav);
+  background:rgba(8,9,18,.97);border-top:1px solid var(--br);
+  display:flex;align-items:center;justify-content:space-around;
+  z-index:200;backdrop-filter:blur(20px);
+}
+.nb{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 10px;border:none;background:transparent;cursor:pointer;
+  min-width:72px;border-radius:14px;transition:background .15s;
+}
+.nb:active{background:rgba(255,255,255,.04)}
+.ni{font-size:22px;transition:transform .2s}
+.nl{font-size:10px;color:var(--muted);font-family:'Tajawal',sans-serif;font-weight:700;transition:color .2s}
+.nb.gd.on .nl{color:var(--gold)}
+.nb.gd.on .ni{transform:scale(1.12)}
+.nb.gr.on .nl{color:var(--green)}
+.nb.gr.on .ni{transform:scale(1.12)}
+.nb.rs.on .nl{color:var(--rose)}
+.nb.rs.on .ni{transform:scale(1.12)}
+
+/* ── HERO ── */
+.hero{
+  padding:56px 20px 32px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);
+  width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(197,151,58,.08) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-gem{
+  width:84px;height:84px;border-radius:50%;
+  background:linear-gradient(135deg,#0c1020,#131a30);
+  border:2px solid var(--goldbr);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;font-size:38px;
+  box-shadow:0 0 50px rgba(197,151,58,.14);
+  position:relative;z-index:1;
+}
+.hero-title{
+  font-family:'Amiri',serif;font-size:26px;
+  color:var(--white);line-height:1.4;margin-bottom:4px;
+  position:relative;z-index:1;
+}
+.hero-title span{color:var(--gold)}
+.hero-line{width:50px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto;position:relative;z-index:1}
+.hero-sub{font-size:12px;color:var(--muted);position:relative;z-index:1}
+
+/* ── SECTION HEADER ── */
+.sec-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 16px 12px;
+}
+.sec-hdr-left{display:flex;align-items:center;gap:10px}
+.sec-icon{
+  width:38px;height:38px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.sec-title{font-size:18px;font-weight:900;color:var(--white)}
+.sec-count{
+  font-size:11px;font-weight:700;
+  padding:4px 10px;border-radius:100px;border:1px solid;
+}
+.add-btn{
+  width:42px;height:42px;border-radius:13px;border:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;cursor:pointer;transition:transform .15s,box-shadow .15s;
+  font-weight:900;
+}
+.add-btn:active{transform:scale(.92)}
+
+/* ── SEARCH ── */
+.search-wrap{padding:0 16px 12px}
+.search-box{
+  display:flex;align-items:center;gap:10px;
+  background:var(--s1);border:1px solid var(--br);border-radius:13px;
+  padding:10px 14px;
+}
+.search-box input{
+  flex:1;background:transparent;border:none;outline:none;
+  font-family:'Tajawal',sans-serif;font-size:14px;color:var(--text);
+  direction:rtl;
+}
+.search-box input::placeholder{color:var(--muted)}
+.search-ico{font-size:16px;color:var(--muted);flex-shrink:0}
+
+/* ── WORD CARDS ── */
+.cards-wrap{padding:0 14px;display:flex;flex-direction:column;gap:10px}
+.word-card{
+  background:var(--s1);border:1px solid var(--br);border-radius:18px;
+  overflow:hidden;animation:up .28s ease both;
+}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.word-card-top{padding:14px 16px 10px;display:flex;gap:12px;align-items:flex-start}
+.word-arabic{
+  font-family:'Amiri',serif;font-size:22px;color:var(--gold2);
+  min-width:80px;padding:6px 10px;
+  background:var(--goldf);border:1px solid var(--goldbr);
+  border-radius:10px;text-align:center;line-height:1.4;flex-shrink:0;
+}
+.word-meaning-wrap{flex:1}
+.word-meaning{font-size:14px;line-height:1.8;color:var(--text)}
+.word-surah{
+  display:inline-flex;align-items:center;gap:5px;margin-top:6px;
+  background:var(--goldf);border:1px solid var(--goldbr);
+  border-radius:100px;padding:3px 10px;
+  font-size:11px;color:var(--gold);font-weight:700;
+}
+.word-card-footer{
+  display:flex;align-items:center;justify-content:flex-end;
+  padding:6px 12px 10px;gap:8px;
+  border-top:1px solid var(--br);
+}
+.card-btn{
+  background:transparent;border:none;cursor:pointer;
+  font-size:16px;padding:5px;border-radius:8px;
+  transition:background .15s;
+}
+.card-btn:active{background:rgba(255,255,255,.06)}
+
+/* ── VERSE CARDS ── */
+.verse-card{
+  background:var(--s1);border:1px solid var(--br);border-radius:18px;
+  padding:16px;animation:up .28s ease both;
+}
+.verse-text{
+  font-family:'Amiri',serif;font-size:18px;color:var(--gold2);
+  line-height:2.2;margin-bottom:10px;text-align:right;
+}
+.verse-ref{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--greenf);border:1px solid var(--greenbr);
+  border-radius:100px;padding:4px 12px;
+  font-size:11px;color:var(--green2);font-weight:700;
+}
+.verse-note{
+  margin-top:10px;font-size:13px;color:var(--muted);
+  line-height:1.7;padding-top:10px;border-top:1px solid var(--br);
+}
+.verse-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+
+/* ── MATTERS CARDS ── */
+.matter-card{
+  background:var(--s1);border:1px solid var(--br);border-radius:18px;
+  padding:16px;animation:up .28s ease both;
+  position:relative;
+}
+.matter-badge{
+  display:inline-block;padding:3px 10px;border-radius:100px;
+  font-size:10px;font-weight:700;border:1px solid;margin-bottom:8px;
+}
+.matter-title{font-size:15px;font-weight:800;color:var(--white);margin-bottom:6px}
+.matter-body{font-size:13px;color:var(--muted);line-height:1.75}
+.matter-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+
+/* ── EMPTY STATE ── */
+.empty{
+  text-align:center;padding:60px 20px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.empty-icon{font-size:52px;opacity:.4}
+.empty-title{font-size:16px;font-weight:700;color:var(--muted)}
+.empty-sub{font-size:12px;color:var(--br2)}
+
+/* ── MODAL ── */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(4,5,12,.7);backdrop-filter:blur(6px);
+  z-index:300;align-items:flex-end;justify-content:center;
+}
+.overlay.open{display:flex}
+.modal{
+  background:var(--s2);border-radius:26px 26px 0 0;
+  padding:24px 20px 40px;width:100%;max-width:600px;
+  max-height:90vh;overflow-y:auto;
+  box-shadow:0 -8px 50px rgba(0,0,0,.4);
+  border-top:1px solid var(--br);
+}
+.modal-handle{width:36px;height:4px;border-radius:2px;background:var(--br2);margin:0 auto 20px}
+.modal-title{font-size:18px;font-weight:900;color:var(--white);margin-bottom:20px;text-align:center}
+.frow{margin-bottom:14px}
+.flabel{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:7px;letter-spacing:.5px}
+.finput{
+  width:100%;background:var(--s1);border:1.5px solid var(--br);
+  border-radius:12px;padding:12px 14px;
+  font-family:'Tajawal',sans-serif;font-size:15px;color:var(--text);
+  direction:rtl;outline:none;transition:border-color .2s;resize:none;
+}
+.finput:focus{border-color:var(--gold)}
+.finput.arabic{font-family:'Amiri',serif;font-size:18px;line-height:1.8}
+.frow select.finput{cursor:pointer;appearance:none;-webkit-appearance:none}
+.modal-btns{display:flex;gap:10px;margin-top:6px}
+.btn-save{
+  flex:1;padding:14px;border-radius:13px;border:none;
+  font-family:'Tajawal',sans-serif;font-size:15px;font-weight:900;
+  cursor:pointer;transition:transform .15s;
+}
+.btn-save:active{transform:scale(.98)}
+.btn-cancel{
+  padding:14px 20px;border-radius:13px;
+  border:1px solid var(--br);background:transparent;
+  font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;
+  color:var(--muted);cursor:pointer;
+}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:calc(var(--nav)+14px);left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--s2);border:1px solid var(--br2);
+  border-radius:100px;padding:9px 20px;
+  font-size:13px;font-weight:700;color:var(--text);
+  z-index:400;opacity:0;transition:all .3s;
+  white-space:nowrap;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── PRIORITY BADGE COLORS ── */
+.p-high{background:rgba(181,74,106,.12);border-color:rgba(181,74,106,.3);color:var(--rose2)}
+.p-med{background:rgba(197,151,58,.12);border-color:rgba(197,151,58,.3);color:var(--gold)}
+.p-low{background:rgba(34,137,94,.12);border-color:rgba(34,137,94,.3);color:var(--green2)}
+</style>
+</head>
+<body>
+
+<!-- ═══ WORDS SCREEN ═══ -->
+<div id="sc-words" class="sc on">
+  <div class="hero">
+    <div class="hero-gem">📖</div>
+    <div class="hero-title">معاني كلمات <span>القرآن</span></div>
+    <div class="hero-line"></div>
+    <div class="hero-sub">سجّل الكلمات ومعانيها — يحفظ تلقائياً</div>
+  </div>
+
+  <div class="sec-hdr">
+    <div class="sec-hdr-left">
+      <div class="sec-icon" style="background:var(--goldf);border:1px solid var(--goldbr)">📝</div>
+      <div>
+        <div class="sec-title">كلمات القرآن</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="sec-count" id="words-count" style="background:var(--goldf);border-color:var(--goldbr);color:var(--gold)">0 كلمة</span>
+      <button class="add-btn" style="background:var(--gold);color:#060610" onclick="open_modal('word')">+</button>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="search-ico">🔍</span>
+      <input type="text" placeholder="ابحث عن كلمة أو سورة..." id="words-search" oninput="render_words()">
+    </div>
+  </div>
+
+  <div class="cards-wrap" id="words-list"></div>
+</div>
+
+<!-- ═══ VERSES SCREEN ═══ -->
+<div id="sc-verses" class="sc">
+  <div class="sec-hdr" style="padding-top:56px">
+    <div class="sec-hdr-left">
+      <div class="sec-icon" style="background:var(--greenf);border:1px solid var(--greenbr)">✨</div>
+      <div>
+        <div class="sec-title">الآيات المهمة</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="sec-count" id="verses-count" style="background:var(--greenf);border-color:var(--greenbr);color:var(--green2)">0 آية</span>
+      <button class="add-btn" style="background:var(--green);color:#060610" onclick="open_modal('verse')">+</button>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="search-ico">🔍</span>
+      <input type="text" placeholder="ابحث عن آية أو سورة..." id="verses-search" oninput="render_verses()">
+    </div>
+  </div>
+
+  <div class="cards-wrap" id="verses-list"></div>
+</div>
+
+<!-- ═══ MATTERS SCREEN ═══ -->
+<div id="sc-matters" class="sc">
+  <div class="sec-hdr" style="padding-top:56px">
+    <div class="sec-hdr-left">
+      <div class="sec-icon" style="background:var(--rosef);border:1px solid var(--rosebr)">⭐</div>
+      <div>
+        <div class="sec-title">أمور مهمة</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="sec-count" id="matters-count" style="background:var(--rosef);border-color:var(--rosebr);color:var(--rose2)">0 أمر</span>
+      <button class="add-btn" style="background:var(--rose);color:#fff" onclick="open_modal('matter')">+</button>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="search-ico">🔍</span>
+      <input type="text" placeholder="ابحث في الأمور المهمة..." id="matters-search" oninput="render_matters()">
+    </div>
+  </div>
+
+  <div class="cards-wrap" id="matters-list"></div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <button class="nb gd on" id="nv-words" onclick="switch_tab('words')">
+    <span class="ni">📝</span><span class="nl">كلمات</span>
+  </button>
+  <button class="nb gr" id="nv-verses" onclick="switch_tab('verses')">
+    <span class="ni">✨</span><span class="nl">آيات</span>
+  </button>
+  <button class="nb rs" id="nv-matters" onclick="switch_tab('matters')">
+    <span class="ni">⭐</span><span class="nl">مهمات</span>
+  </button>
+</nav>
+
+<!-- ═══ ADD WORD MODAL ═══ -->
+<div class="overlay" id="modal-word">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="word-modal-title">إضافة كلمة جديدة</div>
+    <input type="hidden" id="word-edit-id">
+    <div class="frow">
+      <label class="flabel">الكلمة القرآنية</label>
+      <input class="finput arabic" id="word-word" type="text" placeholder="اكتب الكلمة هنا...">
+    </div>
+    <div class="frow">
+      <label class="flabel">المعنى</label>
+      <textarea class="finput" id="word-meaning" rows="3" placeholder="اكتب معنى الكلمة..."></textarea>
+    </div>
+    <div class="frow">
+      <label class="flabel">اسم السورة</label>
+      <input class="finput" id="word-surah" type="text" placeholder="مثال: البقرة، آل عمران...">
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="close_modal('word')">إلغاء</button>
+      <button class="btn-save" style="background:var(--gold);color:#060610" onclick="save_word()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADD VERSE MODAL ═══ -->
+<div class="overlay" id="modal-verse">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="verse-modal-title">إضافة آية مهمة</div>
+    <input type="hidden" id="verse-edit-id">
+    <div class="frow">
+      <label class="flabel">نص الآية الكريمة</label>
+      <textarea class="finput arabic" id="verse-text" rows="4" placeholder="اكتب الآية الكريمة..."></textarea>
+    </div>
+    <div class="frow">
+      <label class="flabel">السورة والآية</label>
+      <input class="finput" id="verse-ref" type="text" placeholder="مثال: البقرة — الآية ٢٥٥">
+    </div>
+    <div class="frow">
+      <label class="flabel">ملاحظة أو سبب الأهمية (اختياري)</label>
+      <textarea class="finput" id="verse-note" rows="2" placeholder="لماذا هذه الآية مهمة لك؟"></textarea>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="close_modal('verse')">إلغاء</button>
+      <button class="btn-save" style="background:var(--green);color:#fff" onclick="save_verse()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADD MATTER MODAL ═══ -->
+<div class="overlay" id="modal-matter">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="matter-modal-title">إضافة أمر مهم</div>
+    <input type="hidden" id="matter-edit-id">
+    <div class="frow">
+      <label class="flabel">العنوان</label>
+      <input class="finput" id="matter-title" type="text" placeholder="عنوان الأمر المهم...">
+    </div>
+    <div class="frow">
+      <label class="flabel">التفاصيل</label>
+      <textarea class="finput" id="matter-body" rows="4" placeholder="اكتب التفاصيل هنا..."></textarea>
+    </div>
+    <div class="frow">
+      <label class="flabel">الأهمية</label>
+      <select class="finput" id="matter-priority">
+        <option value="high">🔴 عالية</option>
+        <option value="med" selected>🟡 متوسطة</option>
+        <option value="low">🟢 عادية</option>
+      </select>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="close_modal('matter')">إلغاء</button>
+      <button class="btn-save" style="background:var(--rose);color:#fff" onclick="save_matter()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════
+// DATA — Auto-save to localStorage
+// ══════════════════════════════
+const KEY = 'quran_app_v1';
+let DATA = {words:[], verses:[], matters:[]};
+
+function load_data(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw) DATA = JSON.parse(raw);
+    if(!DATA.words) DATA.words = [];
+    if(!DATA.verses) DATA.verses = [];
+    if(!DATA.matters) DATA.matters = [];
+  }catch(e){ DATA = {words:[],verses:[],matters:[]}; }
+}
+
+function save_data(){
+  try{ localStorage.setItem(KEY, JSON.stringify(DATA)); }catch(e){}
+}
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+// ══════════════════════════════
+// NAVIGATION
+// ══════════════════════════════
+let cur_tab = 'words';
+
+function switch_tab(tab){
+  cur_tab = tab;
+  ['words','verses','matters'].forEach(t=>{
+    document.getElementById('sc-'+t).classList.toggle('on', t===tab);
+    document.getElementById('nv-'+t).classList.toggle('on', t===tab);
+  });
+  window.scrollTo(0,0);
+  if(tab==='words') render_words();
+  else if(tab==='verses') render_verses();
+  else render_matters();
+}
+
+// ══════════════════════════════
+// TOAST
+// ══════════════════════════════
+let toast_t;
+function show_toast(msg, icon='✅'){
+  const el = document.getElementById('toast');
+  el.textContent = icon + ' ' + msg;
+  el.classList.add('show');
+  clearTimeout(toast_t);
+  toast_t = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+
+// ══════════════════════════════
+// MODAL
+// ══════════════════════════════
+function open_modal(type, id=null){
+  if(type==='word'){
+    document.getElementById('word-edit-id').value = id || '';
+    if(id){
+      const item = DATA.words.find(w=>w.id===id);
+      document.getElementById('word-modal-title').textContent = 'تعديل الكلمة';
+      document.getElementById('word-word').value = item.word;
+      document.getElementById('word-meaning').value = item.meaning;
+      document.getElementById('word-surah').value = item.surah;
+    } else {
+      document.getElementById('word-modal-title').textContent = 'إضافة كلمة جديدة';
+      document.getElementById('word-word').value = '';
+      document.getElementById('word-meaning').value = '';
+      document.getElementById('word-surah').value = '';
+    }
+  } else if(type==='verse'){
+    document.getElementById('verse-edit-id').value = id || '';
+    if(id){
+      const item = DATA.verses.find(v=>v.id===id);
+      document.getElementById('verse-modal-title').textContent = 'تعديل الآية';
+      document.getElementById('verse-text').value = item.text;
+      document.getElementById('verse-ref').value = item.ref;
+      document.getElementById('verse-note').value = item.note || '';
+    } else {
+      document.getElementById('verse-modal-title').textContent = 'إضافة آية مهمة';
+      document.getElementById('verse-text').value = '';
+      document.getElementById('verse-ref').value = '';
+      document.getElementById('verse-note').value = '';
+    }
+  } else {
+    document.getElementById('matter-edit-id').value = id || '';
+    if(id){
+      const item = DATA.matters.find(m=>m.id===id);
+      document.getElementById('matter-modal-title').textContent = 'تعديل الأمر';
+      document.getElementById('matter-title').value = item.title;
+      document.getElementById('matter-body').value = item.body;
+      document.getElementById('matter-priority').value = item.priority;
+    } else {
+      document.getElementById('matter-modal-title').textContent = 'إضافة أمر مهم';
+      document.getElementById('matter-title').value = '';
+      document.getElementById('matter-body').value = '';
+      document.getElementById('matter-priority').value = 'med';
+    }
+  }
+  document.getElementById('modal-'+type).classList.add('open');
+}
+
+function close_modal(type){
+  document.getElementById('modal-'+type).classList.remove('open');
+}
+
+// close on overlay click
+['word','verse','matter'].forEach(t=>{
+  document.getElementById('modal-'+t).addEventListener('click',function(e){
+    if(e.target===this) close_modal(t);
+  });
+});
+
+// ══════════════════════════════
+// WORDS CRUD
+// ══════════════════════════════
+function save_word(){
+  const word    = document.getElementById('word-word').value.trim();
+  const meaning = document.getElementById('word-meaning').value.trim();
+  const surah   = document.getElementById('word-surah').value.trim();
+  if(!word){ show_toast('أدخل الكلمة','⚠️'); return; }
+  if(!meaning){ show_toast('أدخل المعنى','⚠️'); return; }
+
+  const eid = document.getElementById('word-edit-id').value;
+  if(eid){
+    const idx = DATA.words.findIndex(w=>w.id===eid);
+    if(idx>-1) DATA.words[idx] = {...DATA.words[idx], word, meaning, surah};
+    show_toast('تم التعديل والحفظ');
+  } else {
+    DATA.words.unshift({id:uid(), word, meaning, surah, date:Date.now()});
+    show_toast('تم الحفظ تلقائياً 💾');
+  }
+  save_data();
+  close_modal('word');
+  render_words();
+}
+
+function del_word(id){
+  DATA.words = DATA.words.filter(w=>w.id!==id);
+  save_data();
+  render_words();
+  show_toast('تم الحذف','🗑️');
+}
+
+function render_words(){
+  const q = (document.getElementById('words-search')?.value||'').trim().toLowerCase();
+  const list = document.getElementById('words-list');
+  const count = document.getElementById('words-count');
+  const filtered = q
+    ? DATA.words.filter(w=>w.word.includes(q)||w.meaning.toLowerCase().includes(q)||(w.surah&&w.surah.includes(q)))
+    : DATA.words;
+
+  count.textContent = DATA.words.length + ' كلمة';
+
+  if(DATA.words.length===0){
+    list.innerHTML = `<div class="empty">
+      <div class="empty-icon">📝</div>
+      <div class="empty-title">لا توجد كلمات بعد</div>
+      <div class="empty-sub">اضغط + لإضافة أول كلمة قرآنية</div>
+    </div>`;
+    return;
+  }
+  if(filtered.length===0){
+    list.innerHTML = `<div class="empty">
+      <div class="empty-icon">🔍</div>
+      <div class="empty-title">لا نتائج للبحث</div>
+    </div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((w,i)=>`
+    <div class="word-card" style="animation-delay:${i*.04}s;border-color:rgba(197,151,58,.12)">
+      <div class="word-card-top">
+        <div class="word-arabic">${w.word}</div>
+        <div class="word-meaning-wrap">
+          <div class="word-meaning">${w.meaning}</div>
+          ${w.surah ? `<div class="word-surah">📖 سورة ${w.surah}</div>` : ''}
+        </div>
+      </div>
+      <div class="word-card-footer">
+        <button class="card-btn" onclick="open_modal('word','${w.id}')" title="تعديل">✏️</button>
+        <button class="card-btn" onclick="del_word('${w.id}')" title="حذف">🗑️</button>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════
+// VERSES CRUD
+// ══════════════════════════════
+function save_verse(){
+  const text = document.getElementById('verse-text').value.trim();
+  const ref  = document.getElementById('verse-ref').value.trim();
+  const note = document.getElementById('verse-note').value.trim();
+  if(!text){ show_toast('أدخل نص الآية','⚠️'); return; }
+
+  const eid = document.getElementById('verse-edit-id').value;
+  if(eid){
+    const idx = DATA.verses.findIndex(v=>v.id===eid);
+    if(idx>-1) DATA.verses[idx] = {...DATA.verses[idx], text, ref, note};
+    show_toast('تم التعديل والحفظ');
+  } else {
+    DATA.verses.unshift({id:uid(), text, ref, note, date:Date.now()});
+    show_toast('تم الحفظ تلقائياً 💾');
+  }
+  save_data();
+  close_modal('verse');
+  render_verses();
+}
+
+function del_verse(id){
+  DATA.verses = DATA.verses.filter(v=>v.id!==id);
+  save_data();
+  render_verses();
+  show_toast('تم الحذف','🗑️');
+}
+
+function render_verses(){
+  const q = (document.getElementById('verses-search')?.value||'').trim();
+  const list = document.getElementById('verses-list');
+  const count = document.getElementById('verses-count');
+  const filtered = q
+    ? DATA.verses.filter(v=>v.text.includes(q)||(v.ref&&v.ref.includes(q))||(v.note&&v.note.includes(q)))
+    : DATA.verses;
+
+  count.textContent = DATA.verses.length + ' آية';
+
+  if(DATA.verses.length===0){
+    list.innerHTML = `<div class="empty">
+      <div class="empty-icon">✨</div>
+      <div class="empty-title">لا توجد آيات مسجلة بعد</div>
+      <div class="empty-sub">اضغط + لإضافة آية مهمة</div>
+    </div>`;
+    return;
+  }
+  if(filtered.length===0){
+    list.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">لا نتائج</div></div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((v,i)=>`
+    <div class="verse-card" style="animation-delay:${i*.04}s;border-color:rgba(34,137,94,.12)">
+      <div class="verse-text">${v.text}</div>
+      ${v.ref ? `<div class="verse-ref">📖 ${v.ref}</div>` : ''}
+      ${v.note ? `<div class="verse-note">${v.note}</div>` : ''}
+      <div class="verse-footer">
+        <button class="card-btn" onclick="open_modal('verse','${v.id}')">✏️</button>
+        <button class="card-btn" onclick="del_verse('${v.id}')">🗑️</button>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════
+// MATTERS CRUD
+// ══════════════════════════════
+const PRIORITY_MAP = {
+  high:{label:'🔴 عالية الأهمية',cls:'p-high'},
+  med: {label:'🟡 متوسطة',cls:'p-med'},
+  low: {label:'🟢 عادية',cls:'p-low'},
+};
+
+function save_matter(){
+  const title    = document.getElementById('matter-title').value.trim();
+  const body     = document.getElementById('matter-body').value.trim();
+  const priority = document.getElementById('matter-priority').value;
+  if(!title){ show_toast('أدخل العنوان','⚠️'); return; }
+
+  const eid = document.getElementById('matter-edit-id').value;
+  if(eid){
+    const idx = DATA.matters.findIndex(m=>m.id===eid);
+    if(idx>-1) DATA.matters[idx] = {...DATA.matters[idx], title, body, priority};
+    show_toast('تم التعديل والحفظ');
+  } else {
+    DATA.matters.unshift({id:uid(), title, body, priority, date:Date.now()});
+    show_toast('تم الحفظ تلقائياً 💾');
+  }
+  save_data();
+  close_modal('matter');
+  render_matters();
+}
+
+function del_matter(id){
+  DATA.matters = DATA.matters.filter(m=>m.id!==id);
+  save_data();
+  render_matters();
+  show_toast('تم الحذف','🗑️');
+}
+
+function render_matters(){
+  const q = (document.getElementById('matters-search')?.value||'').trim().toLowerCase();
+  const list = document.getElementById('matters-list');
+  const count = document.getElementById('matters-count');
+  const filtered = q
+    ? DATA.matters.filter(m=>m.title.toLowerCase().includes(q)||(m.body&&m.body.toLowerCase().includes(q)))
+    : DATA.matters;
+
+  count.textContent = DATA.matters.length + ' أمر';
+
+  if(DATA.matters.length===0){
+    list.innerHTML = `<div class="empty">
+      <div class="empty-icon">⭐</div>
+      <div class="empty-title">لا توجد أمور مسجلة بعد</div>
+      <div class="empty-sub">اضغط + لإضافة أمر مهم</div>
+    </div>`;
+    return;
+  }
+  if(filtered.length===0){
+    list.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">لا نتائج</div></div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((m,i)=>{
+    const p = PRIORITY_MAP[m.priority] || PRIORITY_MAP.med;
+    return `<div class="matter-card" style="animation-delay:${i*.04}s;border-color:rgba(181,74,106,.12)">
+      <div class="matter-badge ${p.cls}">${p.label}</div>
+      <div class="matter-title">${m.title}</div>
+      ${m.body ? `<div class="matter-body">${m.body}</div>` : ''}
+      <div class="matter-footer">
+        <button class="card-btn" onclick="open_modal('matter','${m.id}')">✏️</button>
+        <button class="card-btn" onclick="del_matter('${m.id}')">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════
+// INIT
+// ══════════════════════════════
+load_data();
+render_words();
+render_verses();
+render_matters();
+</script>
+</body>
+</html>
